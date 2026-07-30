@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.2.2-preview",
+  "organization": "AFP Habitat",
+  "application": {
+    "title": "Centro de Ayuda",
+    "subtitle": "Guías para el uso de la tablet corporativa"
+  },
+  "support": {
+    "title": "Mesa de Servicios",
+    "phone": "+56 9 2416 8010",
+    "email": "mesadeayuda@afphabitat.cl",
+    "emailClient": "Outlook",
+    "portalUrl": "https://afphabitat-cl.atlassian.net/servicedesk/customer/portal/3"
+  },
+  "categories": [
+    {
+      "id": "conectividad",
+      "title": "Conectividad",
+      "description": "Wi-Fi, VPN corporativa y conexión de periféricos.",
+      "guides": [
+        {
+          "id": "conectar-wifi-afp-habitat",
+          "title": "Conectarse a Wi-Fi",
+          "subtitle": "Conexión a la red corporativa AFP HABITAT",
+          "keywords": [
+            "wifi",
+            "wi-fi",
+            "internet",
+            "red",
+            "afp habitat",
+            "conectividad"
+          ],
+          "estimatedMinutes": 3,
+          "offline": true,
+          "steps": [
+            {
+              "number": 1,
+              "title": "Abre el panel rápido",
+              "description": "Desliza desde la parte superior de la pantalla hacia abajo para mostrar el panel de herramientas.",
+              "image": "images/guides/wifi/step-01-abrir-panel.png",
+              "imageAlt": "Panel rápido de Android abierto en la tablet"
+            },
+            {
+              "number": 2,
+              "title": "Selecciona la red AFP HABITAT",
+              "description": "Entra a la configuración de Wi-Fi y selecciona la red corporativa AFP HABITAT.",
+              "image": "images/guides/wifi/step-02-seleccionar-red.png",
+              "imageAlt": "Listado de redes Wi-Fi con AFP HABITAT disponible"
+            },
+            {
+              "number": 3,
+              "title": "Ingresa tus credenciales",
+              "description": "Configura PEAP, MSCHAPV2 y completa Identidad con tu correo corto corporativo. Identidad anónima debe permanecer vacía. Luego ingresa tu clave.",
+              "image": "images/guides/wifi/step-03-autenticarse.png",
+              "imageAlt": "Formulario de autenticación de la red AFP HABITAT",
+              "fields": [
+                {
+                  "label": "Método EAP",
+                  "value": "PEAP"
+                },
+                {
+                  "label": "Autenticación de fase 2",
+                  "value": "MSCHAPV2"
+                },
+                {
+                  "label": "Certificado de la AC",
+                  "value": "No validar"
+                },
+                {
+                  "label": "Identidad",
+                  "value": "Tu correo corto corporativo"
+                },
+                {
+                  "label": "Identidad anónima",
+                  "value": "Dejar vacío"
+                },
+                {
+                  "label": "Contraseña",
+                  "value": "Tu clave corporativa"
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Verifica la conexión",
+              "description": "Presiona Conectar. La red AFP HABITAT debe aparecer con el estado Conectada.",
+              "image": "images/guides/wifi/step-04-verificar-conexion.png",
+              "imageAlt": "Tablet conectada correctamente a la red AFP HABITAT"
+            }
+          ],
+          "securityNote": "Nunca compartas ni guardes tu contraseña dentro del Centro de Ayuda."
+        },
+        {
+          "id": "conectar-vpn",
+          "title": "Conectar a VPN",
+          "subtitle": "Abre GlobalProtect, toca conectar y valida tu identidad con MFA.",
+          "description": "Guía visual para conectar la VPN corporativa desde la tablet.",
+          "estimatedMinutes": 3,
+          "offline": true,
+          "keywords": [
+            "vpn",
+            "globalprotect",
+            "mfa",
+            "conectar vpn",
+            "validación",
+            "identidad"
+          ],
+          "steps": [
+            {
+              "number": 1,
+              "title": "Abre el listado de aplicaciones",
+              "description": "Desde la pantalla de inicio, abre el listado de aplicaciones de la tablet para buscar la app corporativa.",
+              "image": "images/guides/vpn/01-inicio-tablet.png",
+              "imageAlt": "Pantalla de inicio de la tablet antes de abrir el listado de aplicaciones."
+            },
+            {
+              "number": 2,
+              "title": "Ubica y abre GlobalProtect",
+              "description": "Busca la aplicación GlobalProtect en el listado y tócala para abrirla.",
+              "image": "images/guides/vpn/02-listado-apps-globalprotect.png",
+              "imageAlt": "Listado de aplicaciones con GlobalProtect destacado."
+            },
+            {
+              "number": 3,
+              "title": "Toca para conectar",
+              "description": "Dentro de GlobalProtect, selecciona la opción 'Toque para conectar' para iniciar la conexión segura.",
+              "image": "images/guides/vpn/03-globalprotect-toque-para-conectar.png",
+              "imageAlt": "Pantalla principal de GlobalProtect con el botón Toque para conectar."
+            },
+            {
+              "number": 4,
+              "title": "Valida tu identidad con MFA",
+              "description": "Ingresa tu contraseña corporativa cuando se solicite y completa la validación multifactor de tu identidad.",
+              "image": "images/guides/vpn/04-mfa-identidad.png",
+              "imageAlt": "Pantalla de validación de identidad con ingreso de contraseña corporativa."
+            },
+            {
+              "number": 5,
+              "title": "Confirma que la VPN quedó conectada",
+              "description": "Cuando la pantalla de GlobalProtect muestre 'Conectado', la tablet ya quedó lista para usar los recursos corporativos.",
+              "image": "images/guides/vpn/05-globalprotect-conectado.png",
+              "imageAlt": "GlobalProtect mostrando el estado Conectado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portales-empresa",
+      "title": "Portales de empresa",
+      "description": "Portales de ventas e internos de AFP Habitat.",
+      "guides": [
+        {
+          "id": "traspaso-asistido",
+          "title": "Portal de ventas · Traspaso Asistido",
+          "description": "Acceso y uso del portal de atención asistida.",
+          "keywords": [
+            "portal",
+            "ventas",
+            "traspaso",
+            "asistido"
+          ],
+          "icon": "images/icons/portales-internos.svg",
+          "status": "content-pending"
+        },
+        {
+          "id": "traspaso-remoto",
+          "title": "Portal de ventas · Traspaso Remoto",
+          "description": "Acceso y uso del portal de atención remota.",
+          "keywords": [
+            "portal",
+            "ventas",
+            "traspaso",
+            "remoto"
+          ],
+          "icon": "images/icons/portales-internos.svg",
+          "status": "content-pending"
+        },
+        {
+          "id": "sgc-el-pulso",
+          "title": "SGC",
+          "description": "Portal SharePoint con contenido y gestión interna.",
+          "keywords": [
+            "sgc",
+            "el pulso",
+            "sharepoint"
+          ],
+          "icon": "images/icons/portales-internos.svg",
+          "status": "content-pending"
+        },
+        {
+          "id": "vista-360",
+          "title": "Vista 360",
+          "description": "Consulta integral y navegación del módulo Vista 360.",
+          "keywords": [
+            "vista 360",
+            "consulta",
+            "portal"
+          ],
+          "icon": "images/icons/portales-internos.svg",
+          "status": "content-pending"
+        },
+        {
+          "id": "pac",
+          "title": "PAC",
+          "description": "Acceso y uso del portal PAC.",
+          "keywords": [
+            "pac",
+            "portal"
+          ],
+          "icon": "images/icons/portales-internos.svg",
+          "status": "content-pending"
+        },
+        {
+          "id": "portal-global-soluciones",
+          "title": "Portal Global Soluciones",
+          "description": "Acceso a servicios y soluciones internas.",
+          "keywords": [
+            "portal global soluciones",
+            "global soluciones"
+          ],
+          "icon": "images/icons/portales-internos.svg",
+          "status": "content-pending"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Office",
+      "description": "Teams, Outlook, OneDrive y herramientas de Microsoft 365.",
+      "guides": [
+        {
+          "id": "office-teams",
+          "title": "Teams",
+          "description": "Reuniones, chat, archivos y diferencias entre aplicación y navegador.",
+          "keywords": [
+            "teams",
+            "office",
+            "microsoft 365"
+          ],
+          "status": "content-pending"
+        },
+        {
+          "id": "office-outlook",
+          "title": "Outlook",
+          "description": "Correo corporativo, adjuntos y gestión básica de mensajes.",
+          "keywords": [
+            "outlook",
+            "correo",
+            "office"
+          ],
+          "icon": "images/icons/outlook.png",
+          "status": "content-pending"
+        },
+        {
+          "id": "office-onedrive",
+          "title": "OneDrive y archivos",
+          "description": "Abrir, guardar, sincronizar y compartir documentos.",
+          "keywords": [
+            "onedrive",
+            "archivos",
+            "office"
+          ],
+          "status": "content-pending"
+        }
+      ]
+    }
+  ],
+  "deviceStatus": {
+    "wifi": {
+      "label": "Wi-Fi",
+      "source": "native",
+      "implemented": false
+    },
+    "vpn": {
+      "label": "VPN",
+      "source": "native",
+      "implemented": false
+    },
+    "fingerprintReader": {
+      "label": "Huellero",
+      "source": "native-usb",
+      "implemented": false
+    }
+  },
+  "passwordReminder": {
+    "enabled": false,
+    "intervalDays": 15,
+    "status": "pending-definition"
+  }
+}

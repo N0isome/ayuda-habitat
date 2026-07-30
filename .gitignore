@@ -1,0 +1,55 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+out/
+
+# Binarios y paquetes
+*.apk
+*.aab
+*.apks
+*.zip
+*.7z
+*.rar
+
+# Firma, certificados y secretos
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.der
+.env
+.env.*
+google-services.json
+service-account*.json
+
+# Reportes generados
+*.sarif
+lint-results-*.html
+lint-results-*.xml
+lint-results-*.txt
+
+# Archivos locales del proyecto
+backups/
+preview/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y temporales
+*.log
+*.tmp
+*.temp
+~$*

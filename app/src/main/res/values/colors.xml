@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_surface">#FFF7F4F0</color>
+    <color name="navigation_bar_legacy">#FF1C1F26</color>
+    <color name="launcher_background">#FFD50032</color>
+</resources>
