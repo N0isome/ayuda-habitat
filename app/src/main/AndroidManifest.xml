@@ -7,6 +7,10 @@
         android:name="android.hardware.usb.host"
         android:required="false" />
 
+    <queries>
+        <package android:name="com.paloaltonetworks.globalprotect" />
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -30,5 +34,5 @@
             </intent-filter>
         </activity>
     </application>
-
+    <!-- BY NICOLAS CORTEZ -->
 </manifest>

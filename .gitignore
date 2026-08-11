@@ -52,4 +52,9 @@ desktop.ini
 *.log
 *.tmp
 *.temp
-~$*
+~$*# AutoAyuda - artefactos locales / releases
+dist/
+localhost-release/
+reports/
+# Firma Android / secretos
+# Build Android

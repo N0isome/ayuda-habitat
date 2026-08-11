@@ -24,3 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "CentroAyudaAPKPrueba"
 include(":app")
+
+/* BY NICOLAS CORTEZ */

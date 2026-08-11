@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.net.http.SslError;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
@@ -45,7 +46,9 @@ public final class MainActivity extends ComponentActivity {
     private static final String TAG = "AyudaHabitat";
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String ENTRY_URL =
-            "https://appassets.androidplatform.net/assets/index.html";
+            "https://appassets.androidplatform.net/assets/index.html?v=10001#/inicio";
+    private static final String GLOBAL_PROTECT_PACKAGE =
+            "com.paloaltonetworks.globalprotect";
 
     private static final Set<String> ALLOWED_EXTERNAL_HOSTS =
             Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
@@ -470,6 +473,61 @@ public final class MainActivity extends ComponentActivity {
             return result.toString();
         }
 
+        @JavascriptInterface
+        public boolean openWifiSettings() {
+            Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+            return launchFixedIntent(
+                    intent,
+                    "No fue posible abrir la configuración Wi-Fi."
+            );
+        }
+
+        @JavascriptInterface
+        public boolean openGlobalProtect() {
+            Intent intent = context
+                    .getPackageManager()
+                    .getLaunchIntentForPackage(GLOBAL_PROTECT_PACKAGE);
+
+            if (intent == null) {
+                showMessage("GlobalProtect no está disponible en la tablet.");
+                return false;
+            }
+
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+            return launchFixedIntent(
+                    intent,
+                    "No fue posible abrir GlobalProtect."
+            );
+        }
+
+        private boolean launchFixedIntent(
+                Intent intent,
+                String errorMessage
+        ) {
+            try {
+                context.startActivity(intent);
+                return true;
+            }
+            catch (Exception error) {
+                Log.w(TAG, errorMessage, error);
+                showMessage(errorMessage);
+                return false;
+            }
+        }
+
+        private void showMessage(String message) {
+            new android.os.Handler(
+                    context.getMainLooper()
+            ).post(() -> Toast.makeText(
+                    context,
+                    message,
+                    Toast.LENGTH_SHORT
+            ).show());
+        }
+
         private static boolean containsFingerprintKeyword(String value) {
             String normalized = value == null
                     ? ""
@@ -505,3 +563,5 @@ public final class MainActivity extends ComponentActivity {
         }
     }
 }
+
+/* BY NICOLAS CORTEZ */

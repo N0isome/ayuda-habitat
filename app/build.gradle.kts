@@ -15,8 +15,8 @@ android {
         applicationId = "cl.afphabitat.centroayuda"
         minSdk = 26
         targetSdk = 36
-        versionCode = 501
-        versionName = "0.5.1"
+        versionCode = 10002
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -43,3 +43,5 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }
+
+/* BY NICOLAS CORTEZ */

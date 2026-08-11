@@ -3,4 +3,7 @@
     <color name="app_surface">#FFF7F4F0</color>
     <color name="navigation_bar_legacy">#FF1C1F26</color>
     <color name="launcher_background">#FFD50032</color>
+    <color name="autoayuda_launcher_background">#D50035</color>
+    <color name="autoayuda_startup_red">#D50035</color>
+    <!-- BY NICOLAS CORTEZ -->
 </resources>

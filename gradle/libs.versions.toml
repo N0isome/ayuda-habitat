@@ -15,3 +15,5 @@ webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+
+# BY NICOLAS CORTEZ

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.2.2-preview",
+  "contentVersion": "1.0.1",
   "organization": "AFP Habitat",
   "application": {
     "title": "Centro de Ayuda",
@@ -226,43 +226,32 @@
       ]
     },
     {
-      "id": "office",
-      "title": "Office",
-      "description": "Teams, Outlook, OneDrive y herramientas de Microsoft 365.",
+      "id": "manual-tablet",
+      "title": "Manual técnico de la tablet",
+      "description": "Controles, carga, accesorios, cuidado y uso diario del equipo.",
+      "directUrl": "manual-tablet.html?v=10001",
       "guides": [
         {
-          "id": "office-teams",
-          "title": "Teams",
-          "description": "Reuniones, chat, archivos y diferencias entre aplicación y navegador.",
+          "id": "manual-tecnico-tablet",
+          "title": "Manual técnico de la tablet",
+          "subtitle": "Consulta rápida de controles, carga, lápiz, batería y soporte.",
+          "description": "Manual técnico integrado y disponible sin conexión.",
           "keywords": [
-            "teams",
-            "office",
-            "microsoft 365"
+            "manual",
+            "tablet",
+            "equipo",
+            "botones",
+            "volumen",
+            "encendido",
+            "carga",
+            "batería",
+            "lápiz",
+            "reiniciar",
+            "soporte"
           ],
-          "status": "content-pending"
-        },
-        {
-          "id": "office-outlook",
-          "title": "Outlook",
-          "description": "Correo corporativo, adjuntos y gestión básica de mensajes.",
-          "keywords": [
-            "outlook",
-            "correo",
-            "office"
-          ],
-          "icon": "images/icons/outlook.png",
-          "status": "content-pending"
-        },
-        {
-          "id": "office-onedrive",
-          "title": "OneDrive y archivos",
-          "description": "Abrir, guardar, sincronizar y compartir documentos.",
-          "keywords": [
-            "onedrive",
-            "archivos",
-            "office"
-          ],
-          "status": "content-pending"
+          "estimatedMinutes": 5,
+          "offline": true,
+          "localUrl": "manual-tablet.html?v=10001"
         }
       ]
     }

@@ -50,10 +50,21 @@ function symbolFor(categoryId) {
     const values = {
         conectividad: "Wi",
         "portales-empresa": "PI",
-        office: "365"
+        "manual-tablet": "DOC"
     };
 
     return values[categoryId] || "→";
+}
+
+function wifiIconSvg() {
+    return `
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3.5 9.5a13 13 0 0 1 17 0"></path>
+            <path d="M6.8 13a8.1 8.1 0 0 1 10.4 0"></path>
+            <path d="M10 16.5a3.2 3.2 0 0 1 4 0"></path>
+            <circle cx="12" cy="20" r="1"></circle>
+        </svg>
+    `;
 }
 
 function iconMarkup(item, fallback = "→") {
@@ -61,7 +72,68 @@ function iconMarkup(item, fallback = "→") {
         return `<img class="card-icon-img" src="${escapeHtml(item.icon)}" alt="">`;
     }
 
+    if (item?.id === "conectar-wifi-afp-habitat") {
+        return `<span class="card-icon card-icon-line">${wifiIconSvg()}</span>`;
+    }
+
+    if (item?.id === "conectar-vpn") {
+        return '<span class="card-icon card-icon-text">VPN</span>';
+    }
+
     return `<span class="card-icon">${escapeHtml(fallback)}</span>`;
+}
+
+function backButton(href) {
+    return `<a class="back-button" href="${escapeHtml(href)}">← Volver</a>`;
+}
+
+function credentialIcon(kind) {
+    if (kind === "unlock") {
+        return `
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                <path d="M9 10V7a4 4 0 0 1 7.2-2.4"></path>
+            </svg>
+        `;
+    }
+
+    return `
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="15" r="4"></circle>
+            <path d="m11 12 8-8"></path>
+            <path d="m17 6 2 2"></path>
+            <path d="m15 8 2 2"></path>
+        </svg>
+    `;
+}
+
+function diagnosticChoiceIcon(title) {
+    const value = normalize(title).trim();
+
+    if (value.startsWith("si")) {
+        return `
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m5 12 4 4 10-10"></path>
+            </svg>
+        `;
+    }
+
+    if (value.startsWith("no")) {
+        return `
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m7 7 10 10"></path>
+                <path d="m17 7-10 10"></path>
+            </svg>
+        `;
+    }
+
+    return `
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M9.8 9a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.5 1-1.5 2"></path>
+            <path d="M12 17h.01"></path>
+        </svg>
+    `;
 }
 
 
@@ -122,9 +194,10 @@ const companyPortals = [
         url: "https://afphabitat.sharepoint.com/sites/elpulso/Paginas/default.aspx"
     }
 ];
-function topbar(action = "") {
+function topbar(action = "", actionFirst = false) {
     return `
         <header class="topbar">
+            ${actionFirst ? action : ""}
             <a class="brand" href="#/inicio">
                 <span class="brand-logo">
                     <img src="images/brand/logo-habitat-oficial.png" alt="">
@@ -134,7 +207,7 @@ function topbar(action = "") {
                     <span class="brand-name">Ayuda Habitat</span>
                 </span>
             </a>
-            ${action}
+            ${actionFirst ? "" : action}
         </header>
     `;
 }
@@ -177,13 +250,15 @@ function paint(markup, afterRender) {
 function homeGuideCard(item) {
     const pending = item.status === "content-pending";
     const parent = categoryForGuide(item.id);
-    const href = pending
-        ? `#/categoria/${encodeURIComponent(parent?.id || "categorias")}`
-        : `#/guia/${encodeURIComponent(item.id)}`;
+    const href = item.localUrl
+        ? item.localUrl
+        : pending
+            ? `#/categoria/${encodeURIComponent(parent?.id || "categorias")}`
+            : `#/guia/${encodeURIComponent(item.id)}`;
 
     return `
-        <a class="card" href="${href}">
-            ${iconMarkup(item, item.id === "conectar-vpn" ? "VPN" : "→")}
+        <a class="card" href="${escapeHtml(href)}">
+            ${iconMarkup(item)}
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.subtitle || item.description || "Contenido en preparación.")}</p>
             <div class="card-spacer"></div>
@@ -197,8 +272,12 @@ function homeGuideCard(item) {
 }
 
 function categoryCard(item) {
+    const href = item.directUrl
+        ? item.directUrl
+        : `#/categoria/${encodeURIComponent(item.id)}`;
+
     return `
-        <a class="category-card" href="#/categoria/${encodeURIComponent(item.id)}">
+        <a class="category-card" href="${escapeHtml(href)}">
             ${item.icon
                 ? `<img class="card-icon-img" src="${escapeHtml(item.icon)}" alt="">`
                 : `<span class="card-icon">${escapeHtml(symbolFor(item.id))}</span>`}
@@ -265,10 +344,10 @@ function frequentProblems() {
         <section class="section">
             <div class="section-heading">
                 <div>
-                    <small>Basado en tickets Jira</small>
+                    <small></small>
                     <h2>Problemas frecuentes</h2>
                 </div>
-                <p>Entra por el síntoma que estás viendo, no por el nombre técnico del sistema.</p>
+                <p></p>
             </div>
 
             <div class="frequent-grid">
@@ -278,7 +357,9 @@ function frequentProblems() {
 
                     return `
                         <${element} class="problem-card ${problem.active ? "active" : "pending"}"${href}>
-                            <span class="problem-icon">${escapeHtml(problem.icon)}</span>
+                            <span class="problem-icon ${problem.icon === "Wi" ? "problem-icon-line" : ""}">
+                                ${problem.icon === "Wi" ? wifiIconSvg() : escapeHtml(problem.icon)}
+                            </span>
                             <h3>${escapeHtml(problem.title)}</h3>
                             <p>${escapeHtml(problem.description)}</p>
                             <div class="problem-card-footer">
@@ -299,7 +380,7 @@ function supportBanner() {
             <div>
                 <small>Mesa de Servicios</small>
                 <h2>¿Necesitas ayuda de una persona?</h2>
-                <p>Teléfono, Outlook y Portal Jira en un solo lugar.</p>
+                <p></p>
             </div>
             <a class="primary-button" href="#/soporte">Abrir Mesa de Servicios</a>
         </section>
@@ -310,14 +391,14 @@ function renderHome() {
     const quickIds = [
         "conectar-wifi-afp-habitat",
         "conectar-vpn",
-        "office-outlook",
-        "traspaso-asistido"
+        "traspaso-asistido",
+        "manual-tecnico-tablet"
     ];
 
     const quick = quickIds.map(guide).filter(Boolean);
 
     const markup = `
-        ${topbar('<span class="topbar-action">Versión 0.5.0</span>')}
+        ${topbar('<span class="topbar-action">Versión 1.0.1</span>')}
         <div id="routeShell" class="route-shell">
             <main>
                 <section class="hero hero-with-device-status">
@@ -334,21 +415,31 @@ function renderHome() {
                         </div>
 
                         <div class="device-status-list">
-                            <div id="deviceWifiStatus" class="device-status-item status-unknown" role="status">
-                                <span class="device-status-symbol">Wi</span>
+                            <button
+                                id="deviceWifiStatus"
+                                class="device-status-item device-status-action status-unknown"
+                                type="button"
+                                aria-label="Abrir configuración Wi-Fi">
+                                <span class="device-status-symbol device-status-symbol-line">${wifiIconSvg()}</span>
                                 <span class="device-status-copy">
                                     <strong>Wi-Fi</strong>
                                     <small id="deviceWifiValue">Consultando...</small>
                                 </span>
-                            </div>
+                                <span class="device-status-open" aria-hidden="true">›</span>
+                            </button>
 
-                            <div id="deviceVpnStatus" class="device-status-item status-unknown" role="status">
+                            <button
+                                id="deviceVpnStatus"
+                                class="device-status-item device-status-action status-unknown"
+                                type="button"
+                                aria-label="Abrir GlobalProtect">
                                 <span class="device-status-symbol">VPN</span>
                                 <span class="device-status-copy">
                                     <strong>VPN</strong>
                                     <small id="deviceVpnValue">Consultando...</small>
                                 </span>
-                            </div>
+                                <span class="device-status-open" aria-hidden="true">›</span>
+                            </button>
 
                             <div id="deviceFingerprintStatus" class="device-status-item status-unknown" role="status">
                                 <span class="device-status-symbol">H</span>
@@ -358,10 +449,6 @@ function renderHome() {
                                 </span>
                             </div>
                         </div>
-
-                        <p id="deviceStatusNote" class="device-status-note">
-                            Indicadores automáticos e informativos; no se pueden pulsar.
-                        </p>
                     </aside>
                 </section>
 
@@ -371,7 +458,7 @@ function renderHome() {
                             <small>Accesos directos</small>
                             <h2>Acciones rápidas</h2>
                         </div>
-                        <p>Abre directamente las tareas más frecuentes.</p>
+                        <p></p>
                     </div>
                     <div class="card-grid">
                         ${quick.map(homeGuideCard).join("")}
@@ -385,10 +472,10 @@ function renderHome() {
                 <section class="section">
                     <div class="section-heading">
                         <div>
-                            <small>Tres grandes ramas</small>
+                            <small></small>
                             <h2>Categorías</h2>
                         </div>
-                        <p>Conectividad, Portales de empresa y Office.</p>
+                        <p></p>
                     </div>
                     <div class="category-grid">
                         ${state.categories.map(categoryCard).join("")}
@@ -420,6 +507,8 @@ function renderHome() {
 
         input.addEventListener("input", execute);
         document.getElementById("searchButton").addEventListener("click", execute);
+        bindDeviceStatusActions();
+        refreshNativeDeviceStatus();
     });
 }
 
@@ -448,7 +537,7 @@ function renderSearch(query) {
 
 function renderCategories() {
     const markup = `
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main>
                 <header class="page-header">
@@ -519,10 +608,18 @@ function portalCard(item) {
 
 function renderCompanyPortals(categoryItem) {
     const markup = `
-        ${topbar('<a class="back-button" href="#/categorias">← Categorías</a>')}
+        ${topbar(backButton("#/categorias"), true)}
         <div id="routeShell" class="route-shell theme-portales-empresa">
             <main class="company-portals-stage">
                 <header class="company-portals-header">
+                    <div class="company-portals-brand" aria-label="AFP Habitat">
+                        <img src="images/brand/logo-habitat-oficial.png" alt="">
+                        <span>
+                            <small>AFP</small>
+                            <strong>HABITAT</strong>
+                        </span>
+                    </div>
+
                     <div class="category-crumbs">
                         <a href="#/inicio">Inicio</a>
                         <span>•</span>
@@ -575,6 +672,11 @@ function renderCategory(id) {
         return;
     }
 
+    if (item.directUrl) {
+        window.location.href = item.directUrl;
+        return;
+    }
+
     if (id === "portales-empresa") {
         renderCompanyPortals(item);
         return;
@@ -583,7 +685,7 @@ function renderCategory(id) {
     const theme = themeClass(item.id);
 
     const markup = `
-        ${topbar('<a class="back-button" href="#/categorias">← Categorías</a>')}
+        ${topbar(backButton("#/categorias"), true)}
         <div id="routeShell" class="route-shell ${theme}">
             <main class="category-stage ${theme}">
                 <section class="category-identity">
@@ -649,6 +751,11 @@ function renderGuide(id) {
     const item = guide(id);
     const parent = categoryForGuide(id);
 
+    if (item?.localUrl) {
+        window.location.href = item.localUrl;
+        return;
+    }
+
     if (!item || !Array.isArray(item.steps) || !parent) {
         renderNotFound();
         return;
@@ -702,7 +809,7 @@ function renderGuide(id) {
     }).join("");
 
     const markup = `
-        ${topbar(`<a class="back-button" href="#/categoria/${encodeURIComponent(parent.id)}">← ${escapeHtml(parent.title)}</a>`)}
+        ${topbar(backButton(`#/categoria/${encodeURIComponent(parent.id)}`), true)}
         <div id="routeShell" class="route-shell">
             <main class="guide-stage ${theme}">
                 <aside class="guide-side">
@@ -792,7 +899,9 @@ function diagnosticOption(index, title, description, nextStep, answerKey, answer
             data-next="${escapeHtml(nextStep)}"
             data-key="${escapeHtml(answerKey || "")}"
             data-value="${escapeHtml(answerValue || "")}">
-            <span class="diagnostic-option-index">${escapeHtml(index)}</span>
+            <span class="diagnostic-option-index" aria-label="Opción ${escapeHtml(index)}">
+                ${diagnosticChoiceIcon(title)}
+            </span>
             <span>
                 <strong>${escapeHtml(title)}</strong>
                 <span>${escapeHtml(description)}</span>
@@ -1041,7 +1150,7 @@ function renderDiagnosticWifi() {
         : result;
 
     const markup = `
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main class="diagnostic-stage">
                 <header class="diagnostic-header">
@@ -1383,7 +1492,7 @@ function renderDiagnosticVpn() {
         : result;
 
     const markup = `
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main class="diagnostic-stage vpn-diagnostic">
                 <header class="diagnostic-header">
@@ -1832,7 +1941,7 @@ function renderDiagnosticPortal() {
         : result;
 
     const markup = `
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main class="diagnostic-stage portal-diagnostic">
                 <header class="diagnostic-header">
@@ -2240,7 +2349,7 @@ function renderDiagnosticPrinting() {
         : result;
 
     const markup = `
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main class="diagnostic-stage print-diagnostic">
                 <header class="diagnostic-header">
@@ -2316,6 +2425,64 @@ function renderDiagnosticPrinting() {
 
 
 
+function setDeviceStatusSource(text) {
+    const source = document.getElementById("deviceStatusSource");
+
+    if (source) {
+        source.textContent = text;
+    }
+}
+
+function callNativeDeviceAction(methodName, unavailableMessage) {
+    const bridge = window.AndroidDeviceStatus;
+
+    if (!bridge || typeof bridge[methodName] !== "function") {
+        setDeviceStatusSource("Disponible en la aplicación");
+        return false;
+    }
+
+    try {
+        const opened = Boolean(bridge[methodName]());
+
+        if (!opened) {
+            setDeviceStatusSource(unavailableMessage);
+        }
+
+        return opened;
+    }
+    catch (error) {
+        console.error(`Native action ${methodName} failed`, error);
+        setDeviceStatusSource(unavailableMessage);
+        return false;
+    }
+}
+
+function bindDeviceStatusActions() {
+    const wifi = document.getElementById("deviceWifiStatus");
+    const vpn = document.getElementById("deviceVpnStatus");
+
+    if (wifi && !wifi.dataset.actionBound) {
+        wifi.dataset.actionBound = "true";
+        wifi.addEventListener("click", () => {
+            callNativeDeviceAction(
+                "openWifiSettings",
+                "No se pudo abrir Wi-Fi"
+            );
+        });
+    }
+
+    if (vpn && !vpn.dataset.actionBound) {
+        vpn.dataset.actionBound = "true";
+        vpn.addEventListener("click", () => {
+            callNativeDeviceAction(
+                "openGlobalProtect",
+                "GlobalProtect no está disponible"
+            );
+        });
+    }
+}
+
+
 function setNativeStatusVisual(elementId, valueId, state, text) {
     const element = document.getElementById(elementId);
     const value = document.getElementById(valueId);
@@ -2343,7 +2510,6 @@ function refreshNativeDeviceStatus() {
     }
 
     const source = document.getElementById("deviceStatusSource");
-    const note = document.getElementById("deviceStatusNote");
 
     if (!window.AndroidDeviceStatus ||
         typeof window.AndroidDeviceStatus.getDeviceStatusJson !== "function") {
@@ -2368,10 +2534,6 @@ function refreshNativeDeviceStatus() {
 
         if (source) {
             source.textContent = "Vista previa web";
-        }
-
-        if (note) {
-            note.textContent = "El estado se actualiza automáticamente dentro de la aplicación.";
         }
 
         return;
@@ -2443,10 +2605,6 @@ function refreshNativeDeviceStatus() {
             source.textContent = "Estado actualizado";
         }
 
-        if (note) {
-            note.textContent =
-                "Se actualizan solos cada pocos segundos y no son botones.";
-        }
     }
     catch (error) {
         setNativeStatusVisual(
@@ -2470,10 +2628,6 @@ function refreshNativeDeviceStatus() {
 
         if (source) {
             source.textContent = "No se pudo actualizar";
-        }
-
-        if (note) {
-            note.textContent = "No fue posible actualizar el estado del dispositivo.";
         }
 
         console.error("Device status bridge error", error);
@@ -2740,7 +2894,7 @@ function renderDiagnosticAutentia() {
         : result;
 
     const markup = `
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main class="diagnostic-stage autentia-diagnostic">
                 <header class="diagnostic-header">
@@ -2817,7 +2971,7 @@ function renderSupport() {
     const support = state.content.support;
 
     const markup = `
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main class="support-stage">
                 <section class="support-intro">
@@ -2874,7 +3028,7 @@ function renderSupport() {
 
 function renderNotFound() {
     paint(`
-        ${topbar('<a class="back-button" href="#/inicio">← Inicio</a>')}
+        ${topbar(backButton("#/inicio"), true)}
         <div id="routeShell" class="route-shell">
             <main>
                 <section class="section empty-state">Contenido no encontrado.</section>
@@ -2887,7 +3041,7 @@ function renderNotFound() {
 
 function renderDiagnosticCredentials() {
     const markup = `
-        ${topbar('<a class="back-button" href="#/soporte">← Soporte</a>')}
+        ${topbar(backButton("#/soporte"), true)}
         <div id="routeShell" class="route-shell">
             <main class="credential-stage">
                 <section class="credential-identity">
@@ -2934,9 +3088,10 @@ function renderDiagnosticCredentials() {
                                 utiliza este acceso.
                             </p>
                             <a
-                                class="primary-button"
+                                class="primary-button credential-action-button"
                                 href="https://adselfservice.afphabitat.cl/authorization.do">
-                                Abrir cambio de clave
+                                <span class="credential-action-icon">${credentialIcon("change")}</span>
+                                <span>Abrir cambio de clave</span>
                             </a>
                         </article>
 
@@ -2948,9 +3103,10 @@ function renderDiagnosticCredentials() {
                                 entra al mismo autoservicio y sigue el desbloqueo.
                             </p>
                             <a
-                                class="secondary-button"
+                                class="primary-button credential-action-button"
                                 href="https://adselfservice.afphabitat.cl/authorization.do">
-                                Abrir desbloqueo
+                                <span class="credential-action-icon">${credentialIcon("unlock")}</span>
+                                <span>Abrir desbloqueo</span>
                             </a>
                         </article>
                     </div>
@@ -3057,3 +3213,5 @@ async function initialize() {
 }
 
 initialize();
+
+/* BY NICOLAS CORTEZ */
