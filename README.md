@@ -7,7 +7,7 @@ Aplicación Android corporativa, offline-first, diseñada para tablets Lenovo ut
 La base estable corresponde a la versión `0.5.1.1`.
 
 La aplicación incluye:
-
+-No MAM se refiere a a incrustacion de recursos para la firma de intune 
 - diagnóstico nativo de Wi-Fi;
 - detección de VPN;
 - detección de huellero USB;
